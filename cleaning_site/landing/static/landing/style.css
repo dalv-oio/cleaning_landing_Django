@@ -1,0 +1,219 @@
+:root {
+  --yellow: #f5c542;
+  --gray-dark: #2f2f2f;
+  --gray-light: #f8f8f8;
+  --text-dark: #333;
+  --text-light: #fff;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+  background-color: var(--gray-light);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+/* === HERO === */
+.hero {
+  position: relative;
+  background: url("../images/hero.jpg") center center/cover no-repeat;
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--text-light);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(47, 47, 47, 0.55);
+}
+
+.overlay {
+  position: relative;
+  z-index: 2;
+  background: rgba(245, 197, 66, 0.85);
+  padding: 40px 60px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+.overlay h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.overlay p {
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === SECTION GENERAL === */
+section {
+  padding: 60px 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+h2 {
+  color: var(--gray-dark);
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+/* === ABOUT === */
+.about p {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  color: #555;
+}
+
+/* === SERVICE LIST === */
+.service-list {
+  list-style: none;
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 0;
+}
+
+.service-list li {
+  background: white;
+  margin: 10px 0;
+  padding: 15px 20px;
+  border-left: 5px solid var(--yellow);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  font-size: 1.05rem;
+  color: #444;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-list li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+/* === CONTACT FORM === */
+form {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  max-width: 600px;
+  margin: 20px auto;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.btn {
+  background: var(--yellow);
+  color: var(--gray-dark);
+  font-weight: bold;
+  border: none;
+  padding: 12px 20px;
+  cursor: pointer;
+  border-radius: 6px;
+  width: 100%;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background: #e0b635;
+}
+
+.success {
+  background: #dff0d8;
+  color: #3c763d;
+  padding: 10px;
+  text-align: center;
+  border-radius: 5px;
+}
+
+/* === FOOTER === */
+footer {
+  background: var(--gray-dark);
+  color: var(--text-light);
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9rem;
+}
+
+/* === RESPONSIVE DESIGN === */
+@media (max-width: 900px) {
+  .overlay {
+    padding: 30px 40px;
+  }
+
+  .overlay h1 {
+    font-size: 2.3rem;
+  }
+
+  .overlay p {
+    font-size: 1.1rem;
+  }
+
+  section {
+    padding: 40px 15px;
+  }
+
+  .service-list li {
+    font-size: 1rem;
+    padding: 12px 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    height: 60vh;
+  }
+
+  .overlay {
+    padding: 25px 20px;
+    width: 90%;
+  }
+
+  .overlay h1 {
+    font-size: 1.8rem;
+  }
+
+  .overlay p {
+    font-size: 1rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .service-list li {
+    font-size: 0.95rem;
+  }
+
+  form {
+    padding: 20px;
+  }
+
+  input, textarea {
+    font-size: 0.95rem;
+  }
+}

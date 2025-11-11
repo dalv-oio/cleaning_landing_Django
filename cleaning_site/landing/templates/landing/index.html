@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Saubere Räume – Reinigungsservice Aachen</title>
+  <link rel="stylesheet" href="{% static 'landing/style.css' %}">
+</head>
+<body>
+  <header class="hero">
+    <div class="overlay">
+      <h1>Saubere Räume Aachen</h1>
+      <p>Professionelle Reinigung mit Liebe zum Detail</p>
+    </div>
+  </header>
+
+    
+
+  <section class="about">
+    <h2>Über uns</h2>
+    <p>
+      Wir bieten gründliche und zuverlässige Reinigungsdienste für Wohnungen und Häuser in Aachen.
+      Unser Ziel ist es, Ihren Raum sauber, frisch und gemütlich zu machen – ohne Stress für Sie.
+    </p>
+  </section>
+
+    <section class="services">
+        <h2>Leistungen bei der Hausreinigung</h2>
+        <ul class="service-list">
+            <li>Gründliche Reinigung aller Böden (Saugen, Wischen, Polieren)</li>
+            <li>Fenster- und Glasreinigung innen und außen</li>
+            <li>Staubentfernung auf allen Oberflächen und Möbeln</li>
+            <li>Küchenreinigung inklusive Herd, Spüle und Arbeitsflächen</li>
+            <li>Badreinigung: Dusche, Badewanne, WC, Fliesen</li>
+            <li>Entfernung von Kalk, Fett und Schmutzablagerungen</li>
+            <li>Müllentsorgung und Oberflächendesinfektion</li>
+        </ul>
+    </section>
+
+  <section class="contact" id="contact">
+    <h2>Kontaktieren Sie uns</h2>
+    {% if sent %}
+      <p class="success">Danke! Wir melden uns bald bei Ihnen.</p>
+    {% endif %}
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn">Nachricht senden</button>
+    </form>
+  </section>
+
+  <footer>
+    © 2025 Saubere Räume Aachen – Alle Rechte vorbehalten.
+  </footer>
+</body>
+</html>
