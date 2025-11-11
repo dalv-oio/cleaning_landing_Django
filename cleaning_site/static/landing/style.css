@@ -17,7 +17,7 @@ body {
 /* === HERO === */
 .hero {
   position: relative;
-  background: url("../images/hero.jpg") center center/cover no-repeat;
+  background: url("../media/images/hero.jpg") center center/cover no-repeat;
   height: 80vh;
   display: flex;
   align-items: center;
